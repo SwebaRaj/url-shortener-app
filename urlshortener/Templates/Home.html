@@ -3,13 +3,74 @@
 <head>
     <title>URL Shortener</title>
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin-top: 100px; }
-        input { padding: 10px; width: 300px; }
-        button { padding: 10px 20px; }
-        .link { margin-top: 20px; }
-    </style>
+       body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f7f8fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        input[type="url"] {
+            width: 100%;
+            padding: 12px 12px 12px 4px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+        input[type="url"]:focus {
+            border-color: #007bff;
+        }
+        button {
+            width: 105%;
+            padding: 12px 12px 12px 4px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f1f5ff;
+            border-radius: 8px;
+            word-break: break-all;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        </style>
 </head>
 <body>
+    <div class="container">
     <h1>🔗 URL Shortener</h1>
     <form method="POST">
         {% csrf_token %}
@@ -24,8 +85,9 @@
     {% endif %}
 
     {% if error %}
-    <p style="color:red;">{{ error }}</p>
+      <div class="error">{{ error }}</div>
     {% endif %}
+    </div>
 </body>
 </html>
 
